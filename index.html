@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>زاد اليوم | رفيقك الإيماني</title>
+<meta content="زاد اليوم موقع ديني عربي مجاني للأذكار والورد اليومي وعداد الذكر ومواقيت الصلاة تلقائيًا حسب موقعك؛ يستخدم GPS عند توفره وموقعًا تقريبيًا إذا منعه المتصفح." name="description"/>
+<meta content="#071f1a" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root{
+      --bg:#f7f1e7;
+      --surface:#fffaf0;
+      --surface2:#fbf3e4;
+      --dark:#061e1a;
+      --green:#0c3b31;
+      --green2:#166653;
+      --mint:#e8f4ee;
+      --gold:#d8b765;
+      --gold2:#f3dfa2;
+      --text:#142c26;
+      --muted:#74847e;
+      --line:rgba(12,59,49,.13);
+      --white:#fff;
+      --danger:#a8523d;
+      --shadow:0 26px 80px rgba(6,30,26,.16);
+      --shadow2:0 15px 35px rgba(6,30,26,.08);
+      --radius:28px;
+      --radius2:38px;
+    }
+    [data-theme="dark"]{
+      --bg:#071a17;
+      --surface:#10251f;
+      --surface2:#132d26;
+      --text:#eef8f3;
+      --muted:#a8bcb4;
+      --line:rgba(255,255,255,.10);
+      --mint:#142d26;
+      --shadow:0 28px 90px rgba(0,0,0,.32);
+      --shadow2:0 16px 38px rgba(0,0,0,.22);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 88% -10%,rgba(216,183,101,.34),transparent 34rem),
+        radial-gradient(circle at 0 18%,rgba(22,102,83,.16),transparent 32rem),
+        linear-gradient(180deg,var(--surface) 0%,var(--bg) 56%,var(--mint) 100%);
+      overflow-x:hidden;
+    }
+    body:before{content:"";position:fixed;inset:0;z-index:-2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");opacity:.035;pointer-events:none}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font-family:inherit}
+    button{border:0}
+    .container{width:min(1180px,calc(100% - 32px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:60;border-bottom:1px solid rgba(255,255,255,.38);backdrop-filter:blur(24px);background:rgba(247,241,231,.72)}
+    [data-theme="dark"] .topbar{background:rgba(7,26,23,.76)}
+    nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;color:var(--text)}
+    .mark{width:50px;height:50px;border-radius:18px;display:grid;place-items:center;color:var(--gold2);background:linear-gradient(145deg,var(--dark),var(--green2));box-shadow:0 16px 35px rgba(6,30,26,.2);position:relative;overflow:hidden}
+    .mark:before{content:"";position:absolute;width:78px;height:78px;border-radius:50%;border:1px solid rgba(242,223,163,.24);top:-38px;right:-26px}
+    .mark:after{content:"";position:absolute;width:29px;height:29px;border-radius:50%;border:1px solid rgba(242,223,163,.22);bottom:7px;left:8px}
+    .brand b{font-size:21px;letter-spacing:-.6px}.brand small{display:block;color:var(--muted);font-weight:800;font-size:11px;margin-top:-4px}
+    .nav-links{display:flex;align-items:center;gap:3px;flex-wrap:wrap;justify-content:center}
+    .nav-links a{padding:10px 12px;border-radius:999px;color:var(--muted);font-size:13px;font-weight:900;transition:.25s}.nav-links a:hover,.nav-links a.active{background:rgba(13,58,49,.09);color:var(--text)}
+    .toolbar{display:flex;align-items:center;gap:8px}.badge{border:1px solid rgba(216,183,101,.42);background:rgba(255,250,240,.72);color:var(--green);border-radius:999px;padding:9px 13px;font-weight:900;font-size:13px;white-space:nowrap}.theme-btn{width:42px;height:42px;border-radius:15px;background:rgba(255,255,255,.56);border:1px solid var(--line);cursor:pointer;font-size:18px;color:var(--text)}
+
+    .hero{padding:54px 0 26px}.hero-wrap{display:grid;grid-template-columns:1.16fr .84fr;gap:20px;align-items:stretch}.hero-main{position:relative;overflow:hidden;border-radius:46px;padding:clamp(28px,5vw,62px);min-height:560px;color:#fff;background:radial-gradient(circle at 18% 28%,rgba(242,223,163,.24),transparent 18rem),radial-gradient(circle at 90% 84%,rgba(255,255,255,.08),transparent 20rem),linear-gradient(135deg,#061e1a 0%,#0b3a31 58%,#155d4c 100%);box-shadow:var(--shadow)}
+    .hero-main:before{content:"";position:absolute;inset:0;background-image:linear-gradient(30deg,rgba(255,255,255,.045) 12%,transparent 12.5%,transparent 87%,rgba(255,255,255,.045) 87.5%),linear-gradient(150deg,rgba(255,255,255,.035) 12%,transparent 12.5%,transparent 87%,rgba(255,255,255,.035) 87.5%);background-size:58px 96px;opacity:.34}.hero-main:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:1px solid rgba(242,223,163,.16);top:44px;left:44px;box-shadow:0 0 0 36px rgba(242,223,163,.035)}
+    .hero-content{position:relative;z-index:1;max-width:760px}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(242,223,163,.28);background:rgba(242,223,163,.12);color:var(--gold2);padding:9px 14px;border-radius:999px;font-size:13px;font-weight:900}
+    h1{font-size:clamp(45px,7vw,88px);line-height:1.03;margin:22px 0 14px;letter-spacing:-2.4px}.lead{margin:0 0 28px;color:rgba(255,255,255,.76);font-size:clamp(17px,2vw,21px);font-weight:700;line-height:1.9;max-width:590px}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border-radius:999px;min-height:52px;padding:13px 19px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:900;cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b211b;box-shadow:0 16px 30px rgba(216,183,101,.25)}.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.15)}.btn-dark{background:var(--dark);color:#fff}.btn-light{background:rgba(255,255,255,.62);color:var(--text);border:1px solid var(--line)}
+    .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:32px;max-width:570px}.stat{padding:16px 14px;border:1px solid rgba(255,255,255,.13);border-radius:22px;background:rgba(255,255,255,.075);backdrop-filter:blur(8px)}.stat strong{display:block;font-size:24px;color:#fff}.stat span{display:block;color:rgba(255,255,255,.64);font-size:12px;font-weight:800;margin-top:2px}
+    .side{display:grid;gap:16px}.card,.panel{border:1px solid rgba(255,255,255,.74);background:rgba(255,250,240,.8);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow2);position:relative;overflow:hidden}[data-theme="dark"] .card,[data-theme="dark"] .panel{background:rgba(16,37,31,.82);border-color:rgba(255,255,255,.09)}.card:hover,.panel:hover{transform:translateY(-3px);transition:.25s}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.card-head h2,.card-head h3{margin:0;font-size:18px;letter-spacing:-.3px}.chip{font-size:12px;font-weight:900;color:var(--green2);background:rgba(22,98,79,.09);border:1px solid rgba(22,98,79,.12);border-radius:999px;padding:7px 10px;white-space:nowrap}[data-theme="dark"] .chip{color:var(--gold2);background:rgba(216,183,101,.12)}.ayah{font-size:23px;font-weight:900;line-height:2.05;color:var(--text);margin:0}.source{margin-top:10px;color:var(--muted);font-size:13px;font-weight:800}.hadith{line-height:1.9;color:var(--text);margin:0;font-weight:800}.next-box{background:linear-gradient(145deg,var(--surface),var(--surface2))}.next-time{font-size:44px;font-weight:900;letter-spacing:-1.5px;color:var(--dark)}[data-theme="dark"] .next-time{color:#fff}.countdown{font-size:15px;color:var(--muted);font-weight:900;line-height:1.8}.status-dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:#34b27b;box-shadow:0 0 0 6px rgba(52,178,123,.13)}
+
+    section{padding:58px 0}.section-title{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}.section-title h2{font-size:clamp(28px,4vw,46px);line-height:1.1;margin:0;color:var(--text);letter-spacing:-1.2px}.section-title p{margin:0;color:var(--muted);font-weight:800;max-width:500px;line-height:1.8}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel.big{padding:28px}.icon{width:48px;height:48px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(22,98,79,.11),rgba(216,183,101,.17));border:1px solid var(--line);font-size:22px}.panel h3{margin:16px 0 8px;font-size:20px;color:var(--text)}.panel p{margin:0;color:var(--muted);line-height:1.8;font-weight:700}.muted{color:var(--muted)}
+
+    .daily{display:grid;grid-template-columns:1fr .85fr;gap:16px;align-items:stretch}.progress-wrap{margin:18px 0 20px;background:rgba(13,58,49,.08);height:12px;border-radius:999px;overflow:hidden}.progress{width:0;height:100%;background:linear-gradient(90deg,var(--green2),var(--gold));border-radius:inherit;transition:.45s ease}.tasks{display:grid;gap:10px}.task{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--line);background:rgba(255,255,255,.46);border-radius:18px;cursor:pointer;user-select:none}.task span{font-weight:900}.task-main{display:flex;align-items:center;gap:10px;line-height:1.7}.task-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.check{width:28px;height:28px;border-radius:10px;border:1px solid rgba(13,58,49,.18);display:grid;place-items:center;color:transparent;background:#fff;transition:.2s}.task.done{background:rgba(22,98,79,.08);border-color:rgba(22,98,79,.22)}.task.done .check{background:var(--green);color:#fff}.task-remove{width:30px;height:30px;border-radius:11px;border:1px solid rgba(150,44,44,.14);background:rgba(150,44,44,.06);color:#963333;font-weight:900;cursor:pointer;display:grid;place-items:center;transition:.2s}.task-remove:hover{background:#963333;color:#fff}.percent{font-size:54px;font-weight:900;letter-spacing:-2px;color:var(--text)}.task-tools{display:grid;gap:14px;margin:0 0 16px}.task-form{display:grid;grid-template-columns:1fr auto;gap:10px}.task-input{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.62);border-radius:999px;padding:14px 16px;color:var(--text);font-weight:900;outline:0}.task-input:focus{border-color:rgba(216,183,101,.72);box-shadow:0 0 0 4px rgba(216,183,101,.13)}.suggest-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border-radius:22px;background:linear-gradient(135deg,rgba(13,58,49,.07),rgba(216,183,101,.12));border:1px solid var(--line)}.suggest-head strong{display:block;color:var(--text);font-size:17px}.suggest-head small{display:block;color:var(--muted);font-weight:800;margin-top:3px}.suggest-modes{display:flex;gap:6px;flex-wrap:wrap}.mode-btn{border:1px solid var(--line);background:rgba(255,255,255,.58);color:var(--text);border-radius:999px;padding:8px 11px;font-weight:900;cursor:pointer}.mode-btn.active{background:var(--dark);color:#fff}.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.suggestion{border:1px dashed rgba(13,58,49,.22);background:rgba(255,255,255,.45);color:var(--text);border-radius:18px;padding:12px;text-align:right;font-weight:900;cursor:pointer;line-height:1.6}.suggestion:hover{border-style:solid;background:rgba(216,183,101,.16);transform:translateY(-1px)}.suggestion.added{opacity:.58;cursor:default}.empty-tasks{padding:16px;text-align:center;border-radius:18px;background:rgba(255,255,255,.42);border:1px dashed var(--line);color:var(--muted);font-weight:900}
+    .counter-box{text-align:center;display:grid;place-items:center;gap:14px;min-height:350px}.counter-ring{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) 0deg,rgba(13,58,49,.09) 0deg);box-shadow:inset 0 0 0 18px rgba(255,250,240,.9),0 20px 45px rgba(7,31,26,.1)}[data-theme="dark"] .counter-ring{box-shadow:inset 0 0 0 18px rgba(16,37,31,.95),0 20px 45px rgba(0,0,0,.25)}.counter-num{font-size:55px;font-weight:900;color:var(--text);letter-spacing:-1px}.counter-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.target-select{width:auto;min-width:120px;margin:0;border-radius:999px;padding:12px 14px}
+.prayer-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px}.geo-card{background:linear-gradient(145deg,var(--surface),var(--surface2))}.loc-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-weight:900;line-height:1.7}.prayer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.prayer{padding:16px 10px;text-align:center;border-radius:20px;background:rgba(255,255,255,.46);border:1px solid var(--line);transition:.2s}.prayer.next{background:linear-gradient(135deg,rgba(216,183,101,.34),rgba(22,98,79,.12));border-color:rgba(216,183,101,.55)}.prayer span{display:block;color:var(--muted);font-size:12px;font-weight:900}.prayer strong{display:block;margin-top:4px;font-size:20px;color:var(--text)}.prayer small{display:block;margin-top:5px;color:var(--muted);font-weight:800}.loading{opacity:.75;animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
+
+    .azkar-list{display:grid;gap:11px}.zekr{border:1px solid var(--line);background:rgba(255,255,255,.45);border-radius:20px;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:14px}.zekr strong{font-size:18px;color:var(--text)}.zekr small{display:block;color:var(--muted);font-weight:800;margin-top:2px}.zekr button{background:rgba(13,58,49,.08);color:var(--green2);font-weight:900;border-radius:999px;padding:9px 11px;cursor:pointer;white-space:nowrap}
+    .moods{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.mood{border:1px solid var(--line);background:rgba(255,255,255,.44);border-radius:22px;padding:16px 10px;min-height:98px;text-align:center;cursor:pointer;transition:.2s;color:var(--text)}.mood:hover,.mood.active{background:var(--dark);color:#fff;transform:translateY(-2px)}.mood b{display:block;font-size:24px}.mood span{display:block;margin-top:4px;font-size:12px;font-weight:900}.mood-result{margin-top:14px;border-radius:22px;padding:18px;background:linear-gradient(135deg,rgba(13,58,49,.08),rgba(216,183,101,.12));border:1px solid var(--line);min-height:92px}.mood-result strong{display:block;color:var(--text);font-size:18px;margin-bottom:4px}.mood-result p{margin:0;color:var(--muted);font-weight:800;line-height:1.8}.library{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.lesson{padding:20px;border-radius:24px;background:rgba(255,255,255,.44);border:1px solid var(--line);min-height:130px;display:flex;flex-direction:column;justify-content:space-between}.lesson span{font-size:13px;color:var(--green2);font-weight:900}.lesson b{font-size:19px;color:var(--text);line-height:1.5}.lesson small{color:var(--muted);font-weight:800}.footer{padding:34px 0 42px}.footer-card{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-radius:34px;background:linear-gradient(135deg,var(--dark),var(--green));color:#fff;padding:24px;box-shadow:var(--shadow)}.footer-card p{margin:0;color:rgba(255,255,255,.72);font-weight:800}.footer-card strong{font-size:22px}.disclaimer{margin-top:14px;color:var(--muted);font-size:12px;font-weight:800;text-align:center}.toast{position:fixed;bottom:18px;right:18px;z-index:90;max-width:340px;background:var(--dark);color:#fff;border-radius:20px;padding:14px 16px;box-shadow:var(--shadow);font-weight:900;transform:translateY(18px);opacity:0;pointer-events:none;transition:.25s}.toast.show{transform:none;opacity:1}.reveal{opacity:0;transform:translateY(16px);transition:.7s ease}.reveal.in{opacity:1;transform:none}.float{animation:float 5s ease-in-out infinite}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+    .azkar-drawer{border:1px solid var(--line);border-radius:26px;background:rgba(255,255,255,.44);overflow:hidden}
+    .azkar-drawer summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;font-weight:900;color:var(--text);background:linear-gradient(135deg,rgba(13,58,49,.07),rgba(216,183,101,.12))}
+    .azkar-drawer summary::-webkit-details-marker{display:none}
+    .azkar-drawer summary:after{content:'⌄';width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:rgba(13,58,49,.08);color:var(--green2);transition:.25s}
+    .azkar-drawer[open] summary:after{transform:rotate(180deg)}
+    .azkar-drawer summary small{color:var(--muted);font-size:12px;font-weight:900;text-align:left}
+    .azkar-picker{padding:18px;display:grid;gap:12px}
+    .azkar-picker label{font-weight:900;color:var(--muted);font-size:13px}
+    .azkar-select{margin:0}
+    .zekr-preview{border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.45);padding:16px;color:var(--text);font-weight:900;line-height:1.8}
+    .azkar-picker .btn{width:max-content;min-width:190px}
+
+    @media (max-width:980px){.hero-wrap,.daily,.grid-2,.prayer-layout{grid-template-columns:1fr}.hero-main{min-height:auto}.grid-3{grid-template-columns:1fr 1fr}.library{grid-template-columns:1fr 1fr}.moods{grid-template-columns:repeat(3,1fr)}.nav-links{display:none}}
+    @media (max-width:640px){.container{width:min(100% - 22px,1180px)}nav{height:70px}.badge{display:none}.brand b{font-size:18px}.mark{width:42px;height:42px;border-radius:15px}.hero{padding:28px 0 16px}.hero-main{border-radius:32px;padding:26px}.mini-stats,.grid-3,.library,.prayer-grid,.moods,.form-grid,.suggestions,.task-form{grid-template-columns:1fr}.card,.panel{border-radius:24px;padding:18px}.section-title{display:block}.section-title p{margin-top:8px}.counter-ring{width:160px;height:160px}.counter-num{font-size:46px}section{padding:36px 0}.footer-card{display:block}.footer-card .btn{margin-top:14px;width:100%}.next-time{font-size:36px}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+<div class="container">
+<nav>
+<a aria-label="زاد اليوم" class="brand" href="#home">
+<span aria-hidden="true" class="mark">☪</span>
+<span><b>زاد اليوم</b><small>رفيقك الإيماني</small></span>
+</a>
+<div aria-label="روابط الموقع" class="nav-links">
+<a href="#daily">وردي</a><a href="#azkar">أذكار</a><a href="#prayer">الصلاة</a><a href="#heart">القلب</a>
+</div>
+<div class="toolbar"><span class="badge">مجاني بالكامل</span><button class="theme-btn" id="themeToggle" title="تغيير المظهر">🌙</button></div>
+</nav>
+</div>
+</header>
+<main id="home">
+<section class="hero">
+<div class="container hero-wrap">
+<div class="hero-main reveal">
+<div class="hero-content">
+<span class="eyebrow" id="greeting">بداية هادئة كل يوم</span>
+<h1>قليل ثابت.<br/>أثر عظيم.</h1>
+<p class="lead">آية، ذكر، ورد يومي، ومواقيت صلاة تلقائية حسب موقعك بدون اختيار مدينة يدوي في تجربة هادئة وسريعة.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#daily">ابدأ ورد اليوم</a>
+<a class="btn btn-ghost" href="#prayer">مواقيت الصلاة</a>
+</div>
+<div class="mini-stats">
+<div class="stat"><strong id="streak">0</strong><span>أيام التزام</span></div>
+<div class="stat"><strong id="doneCount">0</strong><span>مهام اليوم</span></div>
+<div class="stat"><strong id="hijriDate">—</strong><span>التاريخ الهجري</span></div>
+</div>
+</div>
+</div>
+<aside class="side">
+<div class="card next-box reveal float">
+<div class="card-head"><h2>الصلاة القادمة</h2><span class="chip"><span class="status-dot"></span> مباشر</span></div>
+<div class="next-time" id="nextPrayerName">جاري التحديد</div>
+<div class="countdown" id="nextPrayerCountdown">سيتم تحديد موقعك تلقائيًا عند دخول الموقع لعرض المواقيت.</div>
+<div class="source" id="locationText">الموقع: جارٍ التحديد تلقائيًا</div>
+</div>
+<div class="card reveal">
+<div class="card-head"><h3>آية اليوم</h3><span class="chip">نور</span></div>
+<p class="ayah" id="dailyAyah">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
+<div class="source" id="ayahSource">الرعد: 28</div>
+</div>
+<div class="card reveal">
+<div class="card-head"><h3>حديث اليوم</h3><span class="chip">عمل</span></div>
+<p class="hadith" id="dailyHadith">أحب الأعمال إلى الله أدومها وإن قل.</p>
+<div class="source" id="hadithSource">متفق عليه</div>
+</div>
+</aside>
+</div>
+</section>
+
+<section id="daily">
+<div class="container daily">
+<div class="panel big reveal">
+<div class="section-title"><h2>وردي اليومي</h2><p>خطوات صغيرة تُنجز اليوم وتُحفظ تلقائيًا.</p></div>
+<div class="percent"><span id="percent">0</span>%</div>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<div aria-label="إدارة مهام اليوم" class="task-tools">
+<form class="task-form" id="customTaskForm">
+<input aria-label="مهمة مخصصة" class="task-input" id="customTaskInput" maxlength="80" placeholder="اكتب مهمة مخصصة... مثال: قراءة سورة الملك" type="text"/>
+<button class="btn btn-dark" type="submit">إضافة</button>
+</form>
+<div class="suggest-head">
+<div>
+<strong>اقتراحات ذكية</strong>
+<small id="suggestInfo">تتغير تلقائيًا كل يوم</small>
+</div>
+<div aria-label="تغيير نظام الاقتراحات" class="suggest-modes" role="group">
+<button class="mode-btn active" id="suggestDailyBtn" type="button">يومي</button>
+<button class="mode-btn" id="suggestHourlyBtn" type="button">كل ساعة</button>
+</div>
+</div>
+<div class="suggestions" id="suggestions"></div>
+</div>
+<div class="tasks" id="tasks"></div>
+</div>
+<div class="panel counter-box reveal" id="counter">
+<div class="card-head" style="width:100%;margin-bottom:0"><h2>عداد الذكر</h2><span class="chip" id="counterLabel">سبحان الله</span></div>
+<div class="counter-ring" id="counterRing"><div class="counter-num" id="counterNum">0</div></div>
+<div class="counter-controls">
+<button class="btn btn-dark" id="addDhikr">اذكر</button>
+<button class="btn btn-light" id="resetDhikr">إعادة</button>
+<select class="target-select" id="counterTarget"><option value="33">33</option><option selected="" value="100">100</option><option value="1000">1000</option></select>
+</div>
+</div>
+</div>
+</section>
+<section id="azkar">
+<div class="container">
+<div class="panel big reveal">
+<div class="section-title"><h2>الأذكار</h2><p>القائمة أصبحت داخل درج بسيط. افتح الدرج، اختر الذكر، ثم ابدأ العدّاد مباشرة.</p></div>
+<details class="azkar-drawer">
+<summary>
+<span>📿 اختر ذكرًا مختصرًا</span>
+<small id="selectedZekrText">لم يتم اختيار ذكر بعد</small>
+</summary>
+<div class="azkar-picker">
+<label for="zekrSelect">الذكر</label>
+<select aria-label="اختر الذكر" class="azkar-select" id="zekrSelect">
+<option disabled="" selected="" value="">اختر من القائمة...</option>
+<option data-note="100 مرة" data-target="100" value="سبحان الله وبحمده">سبحان الله وبحمده — 100 مرة</option>
+<option data-note="ذكر التوحيد" data-target="100" value="لا إله إلا الله">لا إله إلا الله — ذكر التوحيد</option>
+<option data-note="استغفار" data-target="100" value="أستغفر الله">أستغفر الله — استغفار</option>
+<option data-note="صلاة على النبي" data-target="100" value="اللهم صلِّ على محمد">اللهم صلِّ على محمد — صلاة على النبي</option>
+<option data-note="للحوقلة والطمأنينة" data-target="100" value="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</option>
+<option data-note="ذكر الشكر" data-target="100" value="الحمد لله">الحمد لله</option>
+</select>
+<div class="zekr-preview" id="zekrPreview">اختر ذكرًا من الدرج وسيظهر هنا قبل نقله للعداد.</div>
+<button class="btn btn-dark" id="startSelectedZekr" type="button">اختيار وبدء العدّاد</button>
+</div>
+</details>
+</div>
+</div>
+</section>
+<section id="prayer">
+<div class="container prayer-layout">
+<div class="panel big geo-card reveal">
+<div class="section-title"><h2>مواقيت الصلاة</h2><p>تُحسب تلقائيًا بدون اختيار مدينة يدوي: GPS عند توفره، أو موقع تقريبي تلقائي عند منعه.</p></div>
+<div class="loc-line" id="prayerStatus"><span class="status-dot"></span><span>سيتم تحديد موقعك تلقائيًا بمجرد دخول الموقع.</span></div>
+<div style="height:14px"></div>
+<button class="btn btn-primary" id="gpsPrayerBtn" type="button">تحديث المواقيت تلقائيًا</button>
+<p class="source">الموقع يحدد المواقيت تلقائيًا عند الدخول. الزر هنا لإعادة التحديث فقط عند الحاجة.</p>
+</div>
+<div class="panel big reveal">
+<div class="card-head"><h2 id="prayerTitle">مواقيت اليوم</h2><span class="chip" id="calcMethod">تلقائي</span></div>
+<div class="prayer-grid" id="prayers"></div>
+<p class="source" id="prayerFootnote">يتم تحميل المواقيت حسب موقعك الحالي...</p>
+</div>
+</div>
+</section>
+<section id="heart">
+<div class="container">
+<div class="panel big reveal">
+<div class="section-title"><h2>حالة القلب</h2><p>اختيار واحد يكفي لاقتراح ذكر وخطوة صغيرة.</p></div>
+<div class="moods" id="moods"></div>
+<div class="mood-result" id="moodResult"><strong>اختر حالتك</strong><p>وسيظهر لك ذكر مناسب وخطوة قصيرة.</p></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container">
+<div class="footer-card reveal">
+<div><strong>زاد اليوم</strong><p>مجاني، هادئ، ديناميكي، بلا خطط مدفوعة.</p></div>
+<a class="btn btn-primary" href="#home">العودة للأعلى</a>
+</div>
+<p class="disclaimer">الموقع للتذكير والتثقيف العام، وليس بديلاً عن سؤال أهل العلم في الفتاوى الخاصة. المواقيت تُعرض بناءً على مزود خارجي وموقعك الحالي.</p>
+</div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+    const $ = (s,root=document)=>root.querySelector(s);
+    const $$ = (s,root=document)=>[...root.querySelectorAll(s)];
+    const todayKey = new Date().toISOString().slice(0,10);
+    const toastEl = $('#toast');
+    const showToast = (msg)=>{toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2600)};
+
+    const theme = localStorage.getItem('zad_theme') || 'light';
+    if(theme === 'dark') document.documentElement.dataset.theme='dark';
+    $('#themeToggle').textContent = theme === 'dark' ? '☀️' : '🌙';
+    $('#themeToggle').onclick=()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'';localStorage.setItem('zad_theme',dark?'dark':'light');$('#themeToggle').textContent=dark?'☀️':'🌙'};
+
+    const hour = new Date().getHours();
+    $('#greeting').textContent = hour < 12 ? 'صباح الخير.. بداية مباركة' : hour < 18 ? 'مساء هادئ.. ورد خفيف' : 'ليلة طيبة.. اختمها بذكر';
+
+    const dailyAyahs = [
+      {a:'﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾',s:'الرعد: 28'},
+      {a:'﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾',s:'طه: 114'},
+      {a:'﴿ فَاذْكُرُونِي أَذْكُرْكُمْ ﴾',s:'البقرة: 152'},
+      {a:'﴿ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾',s:'الشرح: 6'},
+      {a:'﴿ وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ ﴾',s:'الأعراف: 156'}
+    ];
+    const dailyHadiths = [
+      {h:'أحب الأعمال إلى الله أدومها وإن قل.',s:'متفق عليه'},
+      {h:'الكلمة الطيبة صدقة.',s:'متفق عليه'},
+      {h:'من صلى عليَّ صلاة صلى الله عليه بها عشرًا.',s:'رواه مسلم'},
+      {h:'لا تغضب.',s:'رواه البخاري'},
+      {h:'الدين النصيحة.',s:'رواه مسلم'}
+    ];
+    const dayIndex = Math.floor(Date.now()/86400000);
+    const ayah = dailyAyahs[dayIndex % dailyAyahs.length];
+    const hadith = dailyHadiths[dayIndex % dailyHadiths.length];
+    $('#dailyAyah').textContent = ayah.a; $('#ayahSource').textContent = ayah.s;
+    $('#dailyHadith').textContent = hadith.h; $('#hadithSource').textContent = hadith.s;
+
+    const defaultTasks = ['آية واحدة','ذكر 33 مرة','دعاء قصير','استغفار','صلاة على النبي'];
+    const taskStoreKey = 'zad_task_items_' + todayKey;
+    const doneStoreKey = 'zad_task_done_' + todayKey;
+    const suggestionsModeKey = 'zad_suggest_mode';
+    const suggestionsPool = [
+      'استغفار 50 مرة','الصلاة على النبي 50 مرة','دعاء للوالدين','صدقة ولو قليلة','صلة رحم برسالة قصيرة','دعاء للمريض','قراءة أذكار الصباح','قراءة أذكار المساء','ركعتا ضحى','ركعتا قيام خفيف','مراجعة نية اليوم','ترك ذنب اعتدت عليه اليوم','كلمة طيبة لشخص','الدعاء لأهل غزة والمسلمين','قراءة سورة الملك','قراءة سورة الكهف إن كان يوم الجمعة','تسبيح 33 مرة','تحميد 33 مرة','تكبير 33 مرة','قول لا حول ولا قوة إلا بالله 30 مرة','دعاء قبل النوم','الوضوء قبل النوم','حفظ دعاء قصير','سماع تلاوة هادئة 10 دقائق','ترتيب مصحفك أو سجادتك','مساعدة شخص في البيت','الابتعاد عن الغيبة اليوم','غض البصر قدر المستطاع','شكر نعمة واحدة بصدق','الدعاء بالثبات','قراءة حديث قصير','تعلم اسم من أسماء الله الحسنى','دعاء للمتوفين','إطعام طائر أو حيوان','ابتسامة في وجه أحد','مراجعة أذكار بعد الصلاة','دعاء بين الأذان والإقامة','توبة صادقة من تقصير','الجلوس دقيقة محاسبة نفس','إرسال فائدة دينية نافعة'
+    ];
+    const makeTask = (text, source='custom') => ({ id:'t_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8), text:String(text).trim(), source });
+    const escapeHTML = (v)=>String(v).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+    function readJSON(key, fallback){try{const v=JSON.parse(localStorage.getItem(key)||'null');return v ?? fallback}catch(e){return fallback}}
+    let tasksData = readJSON(taskStoreKey, null);
+    if(!Array.isArray(tasksData)){
+      const legacyTemplate = readJSON('zad_tasks_template', null);
+      const base = Array.isArray(legacyTemplate) && legacyTemplate.length ? legacyTemplate : defaultTasks;
+      tasksData = base.map(t => typeof t === 'string' ? makeTask(t,'basic') : t).filter(t=>t && t.text);
+      localStorage.setItem(taskStoreKey, JSON.stringify(tasksData));
+    }
+    let savedTasks = readJSON(doneStoreKey, null);
+    if(!Array.isArray(savedTasks)){
+      const oldDone = readJSON('zad_tasks_'+todayKey, []);
+      savedTasks = Array.isArray(oldDone) ? oldDone.map(i => tasksData[i]?.id).filter(Boolean) : [];
+      localStorage.setItem(doneStoreKey, JSON.stringify(savedTasks));
+    }
+    let suggestMode = localStorage.getItem(suggestionsModeKey) || 'daily';
+    let lastSuggestionKey = '';
+    const tasksEl = $('#tasks');
+    const suggestionsEl = $('#suggestions');
+    function saveTasks(){
+      localStorage.setItem(taskStoreKey, JSON.stringify(tasksData));
+      localStorage.setItem(doneStoreKey, JSON.stringify(savedTasks));
+    }
+    function addTask(text, source='custom'){
+      text = String(text || '').trim();
+      if(!text){showToast('اكتب المهمة أولًا');return false;}
+      if(tasksData.some(t=>t.text === text)){showToast('المهمة موجودة بالفعل');return false;}
+      tasksData.push(makeTask(text, source));
+      saveTasks(); renderTasks(); renderSuggestions();
+      showToast('تمت إضافة المهمة');
+      return true;
+    }
+    function removeTask(id){
+      const task = tasksData.find(t=>t.id===id);
+      tasksData = tasksData.filter(t=>t.id !== id);
+      savedTasks = savedTasks.filter(x=>x !== id);
+      saveTasks(); renderTasks(); renderSuggestions();
+      showToast(task ? 'تم حذف: '+task.text : 'تم حذف المهمة');
+    }
+    function renderTasks(){
+      tasksEl.innerHTML = '';
+      if(!tasksData.length){
+        tasksEl.innerHTML = '<div class="empty-tasks">لا توجد مهام الآن. أضف مهمة مخصصة أو اختر من الاقتراحات.</div>';
+      }
+      tasksData.forEach((t)=>{
+        const row=document.createElement('div'); row.className='task '+(savedTasks.includes(t.id)?'done':'');
+        row.innerHTML=`<div class="task-main"><span>${escapeHTML(t.text)}</span></div><div class="task-actions"><button class="task-remove" type="button" title="حذف المهمة" aria-label="حذف المهمة">×</button><div class="check">✓</div></div>`;
+        row.onclick=()=>{const index=savedTasks.indexOf(t.id); if(index>-1)savedTasks.splice(index,1); else savedTasks.push(t.id); saveTasks(); renderTasks();};
+        row.querySelector('.task-remove').onclick=(e)=>{e.stopPropagation(); removeTask(t.id);};
+        tasksEl.appendChild(row);
+      });
+      const p=tasksData.length ? Math.round((savedTasks.length/tasksData.length)*100) : 0;
+      $('#percent').textContent=p; $('#progress').style.width=p+'%'; $('#doneCount').textContent=savedTasks.length; updateStreak();
+    }
+    function updateStreak(){
+      const done = savedTasks.length === tasksData.length && tasksData.length > 0;
+      const streakKey='zad_streak', lastKey='zad_last_done'; let streak=Number(localStorage.getItem(streakKey)||0); const last=localStorage.getItem(lastKey);
+      if(done && last !== todayKey){const y=new Date(Date.now()-86400000).toISOString().slice(0,10); streak=last===y?streak+1:1; localStorage.setItem(streakKey,streak); localStorage.setItem(lastKey,todayKey)}
+      $('#streak').textContent=localStorage.getItem(streakKey)||0;
+    }
+    function hashString(str){let h=2166136261; for(let i=0;i<str.length;i++){h^=str.charCodeAt(i); h=Math.imul(h,16777619)} return h>>>0;}
+    function seededRand(seed){let x=seed>>>0; return ()=>{x+=0x6D2B79F5; let t=x; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296;};}
+    function suggestionKey(){const d=new Date(); const date=d.toISOString().slice(0,10); return suggestMode === 'hourly' ? date+'-'+String(d.getHours()).padStart(2,'0') : date;}
+    function getSuggestions(){
+      const key = suggestionKey();
+      const rnd = seededRand(hashString(key + '-' + suggestMode));
+      return [...suggestionsPool].sort(()=>rnd()-.5).slice(0,6);
+    }
+    function renderSuggestions(){
+      const key = suggestionKey(); lastSuggestionKey = key;
+      $('#suggestInfo').textContent = suggestMode === 'hourly' ? 'تتغير تلقائيًا كل ساعة' : 'تتغير تلقائيًا كل يوم';
+      $('#suggestDailyBtn').classList.toggle('active', suggestMode === 'daily');
+      $('#suggestHourlyBtn').classList.toggle('active', suggestMode === 'hourly');
+      suggestionsEl.innerHTML = getSuggestions().map(text=>{
+        const added = tasksData.some(t=>t.text===text);
+        return `<button class="suggestion ${added?'added':''}" type="button" data-suggest="${escapeHTML(text)}">${added?'✓ ':''}${escapeHTML(text)}</button>`;
+      }).join('');
+      $$('[data-suggest]', suggestionsEl).forEach(btn=>btn.onclick=()=>{
+        if(btn.classList.contains('added')){showToast('المهمة مضافة بالفعل');return;}
+        addTask(btn.dataset.suggest, 'suggested');
+      });
+    }
+    $('#customTaskForm').onsubmit=(e)=>{e.preventDefault(); const input=$('#customTaskInput'); if(addTask(input.value,'custom')) input.value='';};
+    $('#suggestDailyBtn').onclick=()=>{suggestMode='daily';localStorage.setItem(suggestionsModeKey,suggestMode);renderSuggestions();showToast('تم تفعيل الاقتراح اليومي');};
+    $('#suggestHourlyBtn').onclick=()=>{suggestMode='hourly';localStorage.setItem(suggestionsModeKey,suggestMode);renderSuggestions();showToast('تم تفعيل اقتراحات كل ساعة');};
+    renderTasks(); renderSuggestions();
+    setInterval(()=>{if(suggestionKey() !== lastSuggestionKey) renderSuggestions();},60000);
+
+    let count=Number(localStorage.getItem('zad_counter')||0), counterTarget=Number(localStorage.getItem('zad_counter_target')||100);
+    $('#counterTarget').value=String(counterTarget); const counterNum=$('#counterNum'), counterRing=$('#counterRing');
+    function renderCounter(){counterNum.textContent=count;const deg=Math.min(count/counterTarget*360,360)||0;counterRing.style.background=`conic-gradient(var(--gold) ${deg}deg, rgba(13,58,49,.09) ${deg}deg)`;localStorage.setItem('zad_counter',count);}
+    $('#addDhikr').onclick=()=>{count++;renderCounter();if(count===counterTarget)showToast('أتممت العدد المحدد، تقبل الله')};
+    $('#resetDhikr').onclick=()=>{count=0;renderCounter()};
+    $('#counterTarget').onchange=()=>{counterTarget=Number($('#counterTarget').value);localStorage.setItem('zad_counter_target',counterTarget);renderCounter()};
+    function chooseZekr(value,target=100){
+      if(!value){showToast('اختر الذكر أولًا');return;}
+      $('#counterLabel').textContent=value;
+      counterTarget=Number(target||100);
+      $('#counterTarget').value=String(counterTarget);
+      localStorage.setItem('zad_counter_target',counterTarget);
+      localStorage.setItem('zad_selected_zekr',value);
+      count=0;
+      renderCounter();
+      $('#counter').scrollIntoView({behavior:'smooth',block:'center'});
+      showToast('تم اختيار الذكر');
+    }
+    const zekrSelect=$('#zekrSelect');
+    if(zekrSelect){
+      const preview=$('#zekrPreview');
+      const selectedText=$('#selectedZekrText');
+      zekrSelect.onchange=()=>{
+        const opt=zekrSelect.selectedOptions[0];
+        if(!opt || !zekrSelect.value) return;
+        const note=opt.dataset.note || '';
+        selectedText.textContent=zekrSelect.value;
+        preview.textContent=note ? `${zekrSelect.value} — ${note}` : zekrSelect.value;
+      };
+      $('#startSelectedZekr').onclick=()=>{
+        const opt=zekrSelect.selectedOptions[0];
+        chooseZekr(zekrSelect.value,opt?.dataset.target||100);
+      };
+      const lastZekr=localStorage.getItem('zad_selected_zekr');
+      if(lastZekr){
+        const savedOption=[...zekrSelect.options].find(o=>o.value===lastZekr);
+        if(savedOption){
+          zekrSelect.value=lastZekr;
+          zekrSelect.dispatchEvent(new Event('change'));
+          $('#counterLabel').textContent=lastZekr;
+        }
+      }
+    }
+    $$('[data-zekr]').forEach(btn=>btn.onclick=()=>chooseZekr(btn.dataset.zekr,btn.dataset.target||100));
+    renderCounter();
+const PRAYER_NAMES={Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
+    const PRAYER_ORDER=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+    let currentTimings=null, countdownTimer=null;
+    const stripTime=t=>(String(t).match(/\d{1,2}:\d{2}/)||['--:--'])[0];
+    function setPrayerStatus(text, loading=false){$('#prayerStatus').innerHTML=`<span class="status-dot"></span><span>${text}</span>`;$('#prayerStatus').classList.toggle('loading',loading)}
+    function timeToDate(t, addDay=0){const [h,m]=stripTime(t).split(':').map(Number);const d=new Date();d.setDate(d.getDate()+addDay);d.setHours(h,m,0,0);return d}
+    function findNextPrayer(timings){
+      const now=new Date();
+      for(const key of PRAYER_ORDER){const dt=timeToDate(timings[key]); if(dt>now) return {key,dt,time:stripTime(timings[key])};}
+      return {key:'Fajr',dt:timeToDate(timings.Fajr,1),time:stripTime(timings.Fajr)};
+    }
+    function updateCountdown(){
+      if(!currentTimings) return;
+      const next=findNextPrayer(currentTimings); const diff=Math.max(0,next.dt-new Date());
+      const h=Math.floor(diff/3600000), m=Math.floor((diff%3600000)/60000), s=Math.floor((diff%60000)/1000);
+      $('#nextPrayerName').textContent=PRAYER_NAMES[next.key];
+      $('#nextPrayerCountdown').textContent=`بعد ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} — الساعة ${next.time}`;
+      $$('.prayer').forEach(x=>x.classList.toggle('next',x.dataset.key===next.key));
+    }
+    function renderPrayers(timings,label,dateInfo){
+      currentTimings=timings; const next=findNextPrayer(timings);
+      $('#prayers').innerHTML=PRAYER_ORDER.map(key=>`<div class="prayer ${key===next.key?'next':''}" data-key="${key}"><span>${PRAYER_NAMES[key]}</span><strong>${stripTime(timings[key])}</strong><small>${key===next.key?'القادمة':'اليوم'}</small></div>`).join('');
+      $('#prayerTitle').textContent='مواقيت اليوم — '+label; $('#locationText').textContent='الموقع: '+label; $('#prayerFootnote').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+      if(dateInfo?.hijri){$('#hijriDate').textContent=`${dateInfo.hijri.day} ${dateInfo.hijri.month.ar}`}
+      clearInterval(countdownTimer); updateCountdown(); countdownTimer=setInterval(updateCountdown,1000);
+    }
+    async function fetchPrayerTimes(lat,lng,label='موقعك الحالي',source='GPS'){
+      setPrayerStatus('جاري تحميل مواقيت الصلاة حسب موقعك الحالي...',true); $('#prayers').innerHTML='<div class="prayer loading"><span>تحميل</span><strong>...</strong></div>'.repeat(6);
+      try{
+        const ts=Math.floor(Date.now()/1000);
+        const url=`https://api.aladhan.com/v1/timings/${ts}?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&method=5&school=0`;
+        const res=await fetch(url); if(!res.ok) throw new Error('network');
+        const json=await res.json(); if(!json?.data?.timings) throw new Error('bad data');
+        renderPrayers(json.data.timings,label,json.data.date);
+        $('#calcMethod').textContent=source;
+        const isGps = source === 'GPS';
+        setPrayerStatus(isGps ? 'تم تحديث المواقيت بدقة حسب GPS.' : 'تم تحديث المواقيت تلقائيًا من موقع تقريبي.',false);
+      }catch(e){
+        setPrayerStatus('تعذر تحميل المواقيت الآن. تأكد من اتصال الإنترنت ثم أعد المحاولة.',false); $('#prayerFootnote').textContent='لم يتم الاتصال بخدمة المواقيت.'; showToast('تعذر تحميل مواقيت الصلاة');
+      }
+    }
+    async function getIpApproxLocation(){
+      const providers = [
+        async()=>{
+          const r=await fetch('https://ipapi.co/json/');
+          if(!r.ok) throw new Error('ipapi');
+          const d=await r.json();
+          const lat=Number(d.latitude), lng=Number(d.longitude);
+          if(!lat || !lng) throw new Error('ipapi-data');
+          return {lat,lng,label:[d.city,d.country_name].filter(Boolean).join('، ') || 'موقع تقريبي'};
+        },
+        async()=>{
+          const r=await fetch('https://ipwho.is/');
+          if(!r.ok) throw new Error('ipwho');
+          const d=await r.json();
+          const lat=Number(d.latitude), lng=Number(d.longitude);
+          if(!d.success || !lat || !lng) throw new Error('ipwho-data');
+          return {lat,lng,label:[d.city,d.country].filter(Boolean).join('، ') || 'موقع تقريبي'};
+        }
+      ];
+      for(const provider of providers){
+        try{return await provider();}catch(e){}
+      }
+      throw new Error('no-ip-location');
+    }
+    async function useAutomaticFallback(reason='تعذر تشغيل GPS هنا'){
+      setPrayerStatus(reason + ' — جاري استخدام موقع تقريبي تلقائي.',true);
+      $('#nextPrayerName').textContent='جاري التحديد';
+      $('#nextPrayerCountdown').textContent='سنحاول عرض المواقيت تلقائيًا بدون اختيار مدينة.';
+      $('#prayers').innerHTML='<div class="prayer loading"><span>تلقائي</span><strong>...</strong></div>'.repeat(6);
+      try{
+        const loc=await getIpApproxLocation();
+        localStorage.setItem('zad_last_auto_location', JSON.stringify({...loc,ts:Date.now(),source:'IP'}));
+        $('#locationText').textContent='الموقع: '+loc.label+' — تقريبي';
+        await fetchPrayerTimes(loc.lat,loc.lng,loc.label+' — تقريبي','تقريبي');
+        showToast('تم تحديد المواقيت تلقائيًا بشكل تقريبي');
+      }catch(e){
+        const saved=JSON.parse(localStorage.getItem('zad_last_gps')||localStorage.getItem('zad_last_auto_location')||'null');
+        if(saved?.lat && saved?.lng){
+          $('#locationText').textContent='الموقع: آخر موقع محفوظ';
+          await fetchPrayerTimes(saved.lat,saved.lng,'آخر موقع محفوظ','محفوظ');
+          return;
+        }
+        const cairo={lat:30.0444,lng:31.2357,label:'القاهرة — افتراضي'};
+        $('#locationText').textContent='الموقع: القاهرة — افتراضي مؤقت';
+        await fetchPrayerTimes(cairo.lat,cairo.lng,cairo.label,'افتراضي');
+        setPrayerStatus('لم نصل لموقعك تلقائيًا، فتم عرض مواقيت افتراضية مؤقتة.',false);
+      }
+    }
+    let gpsRequestInProgress=false;
+    function isLikelySecureForGps(){
+      return window.isSecureContext || location.hostname==='localhost' || location.hostname==='127.0.0.1';
+    }
+    function requestPrayerGps(){
+      if(gpsRequestInProgress) return;
+      if(!navigator.geolocation){
+        useAutomaticFallback('المتصفح لا يدعم GPS');
+        return;
+      }
+      if(!isLikelySecureForGps()){
+        useAutomaticFallback('المتصفح منع GPS في هذا النوع من الروابط');
+        return;
+      }
+      gpsRequestInProgress=true;
+      setPrayerStatus('جاري طلب إذن الموقع تلقائيًا عبر GPS...',true);
+      $('#nextPrayerName').textContent='جاري التحديد';
+      $('#nextPrayerCountdown').textContent='سيظهر طلب السماح بالموقع تلقائيًا. اضغط سماح لعرض الصلاة القادمة.';
+      navigator.geolocation.getCurrentPosition(pos=>{
+        gpsRequestInProgress=false;
+        const lat=pos.coords.latitude;
+        const lng=pos.coords.longitude;
+        const label='موقعك الحالي';
+        localStorage.setItem('zad_last_gps', JSON.stringify({lat,lng,ts:Date.now(),source:'GPS'}));
+        $('#locationText').textContent=`الموقع: GPS ${lat.toFixed(3)}, ${lng.toFixed(3)}`;
+        fetchPrayerTimes(lat,lng,label,'GPS');
+      },err=>{
+        gpsRequestInProgress=false;
+        useAutomaticFallback('تعذر السماح باستخدام GPS أو انتهت مهلة التحديد');
+      },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+    }
+    function initPrayerGps(){
+      setPrayerStatus('جاري تحديد مواقيت الصلاة تلقائيًا عند دخول الموقع...',true);
+      $('#prayers').innerHTML='<div class="prayer loading"><span>تلقائي</span><strong>...</strong></div>'.repeat(6);
+      setTimeout(requestPrayerGps,450);
+    }
+    if($('#gpsPrayerBtn')) $('#gpsPrayerBtn').onclick=requestPrayerGps;
+    window.addEventListener('load', initPrayerGps);
+
+    const moods=[
+      {e:'🌧️',t:'ضيق',h:'لا حول ولا قوة إلا بالله',p:'خذ دقيقة هدوء، ثم استغفر 33 مرة.'},
+      {e:'🤍',t:'ذنب',h:'أستغفر الله وأتوب إليه',p:'ابدأ من جديد. ركعتان تكفيان كبداية.'},
+      {e:'🕊️',t:'قلق',h:'حسبي الله ونعم الوكيل',p:'اقرأ آية الكرسي بتركيز.'},
+      {e:'⚡',t:'فتور',h:'يا مقلب القلوب ثبت قلبي',p:'ابدأ بعمل صغير لا تؤجله.'},
+      {e:'🌿',t:'امتنان',h:'الحمد لله',p:'اشكر الله، وادعُ لمن تحب.'}
+    ];
+    moods.forEach(m=>{const el=document.createElement('button');el.className='mood';el.innerHTML=`<b>${m.e}</b><span>${m.t}</span>`;el.onclick=()=>{$$('.mood').forEach(x=>x.classList.remove('active'));el.classList.add('active');$('#moodResult').innerHTML=`<strong>${m.h}</strong><p>${m.p}</p>`};$('#moods').appendChild(el)});
+
+    const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('in')})},{threshold:.12});
+    $$('.reveal').forEach(el=>observer.observe(el));
+    const links=$$('.nav-links a'), sections=links.map(a=>$(a.getAttribute('href'))).filter(Boolean);
+    window.addEventListener('scroll',()=>{let active='';sections.forEach(sec=>{if(scrollY>=sec.offsetTop-130)active='#'+sec.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===active))});
+  </script>
+</body>
+</html>
